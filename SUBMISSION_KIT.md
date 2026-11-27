@@ -40,9 +40,9 @@ VoiceLoom uses zero-dependency ES modules (`core/`, `page-app.js`, `voice-engine
 
 ---
 
-## 2. Camera-Free 90-Second Demo Video Script (YouTube)
+## 2. Ready-to-Upload Demo Video (`docs/voiceloom-demo.mp4`)
 
-Record your screen at 1280x720 or 1920x1080 (no webcam needed; you can use VoiceLoom's built-in "Read Summary Aloud" / voiceover or captions):
+A narrated 66.5-second 1280x720 HD MP4 walkthrough is already generated at `docs/voiceloom-demo.mp4` (`2.1 MB`, under the 2-minute limit) directly from the live deployed site. You can upload `docs/voiceloom-demo.mp4` straight to YouTube without recording manually, or re-record using this script:
 
 - **0:00 – 0:15 (Intro & Zero-Key Studio):** Open `https://linhnguyen-gt.github.io/voiceloom/`. Show the sticky Voice & Single-Switch Command Bar and explain that VoiceLoom runs as an Open Agentic Web MVP Profile 0.3 site with zero backend.
 - **0:15 – 0:35 (Live Adaptive UI & Single-Switch Scan):** Type or speak `"motor friendly"` in the command bar -> show buttons expanding to 72px targets and Single-Switch Scan highlighting controls. Then click **High Contrast AAA** to show instant 7:1+ contrast adaptation. Return to **Standard**.
