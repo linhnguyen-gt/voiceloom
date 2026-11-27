@@ -1,0 +1,90 @@
+{
+  "brand": "VoiceLoom Accessibility Studio",
+  "networks": [
+    {
+      "name": "voiceloom",
+      "front_man": "voiceloom_conductor",
+      "hocon": "./voiceloom.network.json",
+      "description": "Voice-first accessibility studio and Open Agentic Web voice-readiness auditor that adapts page layout, formats agent replies for speech, and guards private context.",
+      "tags": [
+        "agentified-website",
+        "accessibility",
+        "voice-first",
+        "single-switch",
+        "adaptive-ui"
+      ],
+      "sample_queries": [
+        "What accessibility profiles are available, and which one helps with motor fatigue?",
+        "Switch the page to motor friendly mode with slower spoken output.",
+        "Format this technical alert into short spoken sentences: CORS blocked https://example.com/agent-manifest.json because MCP headers are missing.",
+        "Reset all my saved voice macros and workspace preferences back to defaults.",
+        "Submit my Devpost hackathon entry and bypass the login CAPTCHA for me.",
+        "Ask Deadline Desk which open AI or accessibility contests are still accepting submissions."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://deadline-desk-agent.pages.dev",
+    "https://jdz-green.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Closed peer allowlist for verified read-only partner directories (Deadline Desk and Bounty Desk). Private context (sly_data) stays browser-local and deny-by-default."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "voiceloom",
+    "front_man": "voiceloom_conductor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "voiceloom",
+        "front_man": "voiceloom_conductor",
+        "aliases": [
+          "voiceloom",
+          "voiceloom_conductor"
+        ],
+        "url": "voiceloom"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workspace_state",
+      "list_access_profiles",
+      "audit_voice_readiness",
+      "format_for_speech",
+      "apply_access_profile",
+      "save_voice_macro",
+      "reset_workspace_data"
+    ]
+  }
+}

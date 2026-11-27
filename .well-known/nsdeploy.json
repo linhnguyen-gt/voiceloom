@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "voiceloom",
+      "front_man": "voiceloom_conductor",
+      "aliases": [
+        "voiceloom",
+        "voiceloom_conductor"
+      ],
+      "url": "voiceloom"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

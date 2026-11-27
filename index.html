@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-access-profile="standard" data-scan-mode="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceLoom — Voice-First Open Agentic Web Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./page-app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to VoiceLoom workspace</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand-block">
+        <span class="brand-badge">MVP Profile 0.3</span>
+        <h1>VoiceLoom</h1>
+        <p class="subtitle">Hands-free accessibility studio and voice-readiness auditor for the Open Agentic Web.</p>
+      </div>
+      <div class="header-meta">
+        <span>State v<strong id="state-version">0</strong></span>
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span>Zero-key local tools + BYOK Neuro SAN runtime</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="command-bar" aria-label="Voice and single-switch command bar">
+    <div class="shell command-grid">
+      <div class="command-controls">
+        <button id="btn-voice-listen" type="button" class="btn btn-primary" aria-pressed="false" data-scan-target data-scan-label="Start or stop voice dictation">Start Voice Dictation</button>
+        <button id="btn-speak-summary" type="button" class="btn btn-secondary" data-scan-target data-scan-label="Read current summary aloud">Read Summary Aloud</button>
+        <button id="btn-stop-speech" type="button" class="btn btn-ghost" data-scan-target data-scan-label="Stop speech playback">Stop Speech</button>
+        <button id="btn-toggle-scan" type="button" class="btn btn-secondary" aria-pressed="false" data-scan-target data-scan-label="Toggle single-switch auto scan">Single-Switch Scan: OFF</button>
+        <button id="btn-scan-activate" type="button" class="btn btn-accent" disabled>Switch Action (Space)</button>
+      </div>
+
+      <div class="profile-controls" role="group" aria-label="Accessibility layout profiles">
+        <button type="button" class="pill-btn" data-profile-select="standard" aria-pressed="true" data-scan-target data-scan-label="Standard layout profile">Standard</button>
+        <button type="button" class="pill-btn" data-profile-select="motor-friendly" aria-pressed="false" data-scan-target data-scan-label="Motor friendly layout profile">Motor Friendly</button>
+        <button type="button" class="pill-btn" data-profile-select="high-contrast" aria-pressed="false" data-scan-target data-scan-label="High contrast AAA profile">High Contrast AAA</button>
+        <button type="button" class="pill-btn" data-profile-select="calm-focus" aria-pressed="false" data-scan-target data-scan-label="Calm voice focus profile">Calm Focus</button>
+        <label class="rate-control" for="speech-rate-range">
+          <span>Pace <strong id="speech-rate-label">1.0x</strong></span>
+          <input id="speech-rate-range" type="range" min="0.7" max="1.4" step="0.01" value="1.0">
+        </label>
+      </div>
+
+      <form id="voice-command-form" class="voice-command-form">
+        <label for="voice-command-input" class="sr-only">Type or dictate a voice command</label>
+        <input id="voice-command-input" type="text" placeholder="Say or type: 'motor friendly', 'audit deadline desk', 'read summary', 'start scan'..." autocomplete="off">
+        <button type="submit" class="btn btn-primary" data-scan-target data-scan-label="Run voice command">Run Command</button>
+      </form>
+
+      <div class="status-strip">
+        <p id="voice-status" role="status">Ready. Speak a command, press Tab, or turn on Single-Switch Scan.</p>
+        <p class="transcript-line">Last transcript: <span id="voice-transcript">none yet</span></p>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-workspace" class="shell workspace-grid" tabindex="-1">
+    <section class="card" aria-labelledby="auditor-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="auditor-heading">1. Live Peer Voice-Readiness Auditor</h2>
+          <p class="card-desc">Inspect any Open Agentic Web site over HTTPS (CORS-respecting, fail-closed) for plain-language clarity, bridge sharing, and safety gates.</p>
+        </div>
+      </div>
+
+      <div class="peer-presets" role="group" aria-label="Verified Open Agentic Web peers">
+        <button type="button" class="btn btn-secondary" data-audit-peer="deadline-desk" data-scan-target data-scan-label="Audit Deadline Desk">Audit Deadline Desk</button>
+        <button type="button" class="btn btn-secondary" data-audit-peer="rayo" data-scan-target data-scan-label="Audit Rayo">Audit Rayo</button>
+        <button type="button" class="btn btn-secondary" data-audit-peer="agent-atlas" data-scan-target data-scan-label="Audit Agent Atlas">Audit Agent Atlas</button>
+        <button type="button" class="btn btn-secondary" data-audit-peer="bounty-desk" data-scan-target data-scan-label="Audit Bounty Desk">Audit Bounty Desk</button>
+      </div>
+
+      <form id="audit-form" class="inline-form">
+        <label for="audit-url-input" class="sr-only">Open Agentic Web site URL</label>
+        <input id="audit-url-input" type="url" placeholder="https://example.github.io/site/">
+        <button type="submit" class="btn btn-primary" data-scan-target data-scan-label="Audit custom URL">Audit URL</button>
+      </form>
+
+      <div id="audit-result" class="result-panel" aria-live="polite">
+        Choose a verified Open Agentic Web site above or paste any HTTPS URL to run a live voice-readiness audit.
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="speech-heading">
+      <h2 id="speech-heading">2. Speech-First Reply Simplifier</h2>
+      <p class="card-desc">Turns dense markdown, raw links, and acronyms into short, calm spoken chunks with estimated listening time.</p>
+      <form id="speech-format-form" class="stack-form">
+        <label for="speech-raw-input">Technical text or agent output</label>
+        <textarea id="speech-raw-input" rows="4" placeholder="Paste markdown or JSON notes...">**Update:** Visit https://cognizant-agenticweb.devpost.com/ for CORS, MCP, and BYOK rules. Use **VoiceLoom** to audit every peer before linking.</textarea>
+        <button type="submit" class="btn btn-primary" data-scan-target data-scan-label="Format and speak text">Format &amp; Speak Aloud</button>
+      </form>
+      <div id="speech-preview" class="result-panel" aria-live="polite">
+        Paste markdown, JSON, or technical notes to simplify into calm spoken sentences.
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="consent-heading">
+      <h2 id="consent-heading">3. Spoken Consent &amp; sly_data Privacy Gate</h2>
+      <p class="card-desc">Simulate a peer request, preview redactions, and record a local consent receipt. This demo sends no request.</p>
+      <form id="consent-lab-form" class="stack-form">
+        <label for="consent-peer-select">Target peer origin</label>
+        <select id="consent-peer-select">
+          <option value="https://deadline-desk-agent.pages.dev">Deadline Desk (https://deadline-desk-agent.pages.dev)</option>
+          <option value="https://jdz-green.github.io">Bounty Desk (https://jdz-green.github.io)</option>
+        </select>
+        <label for="consent-query-input">Outbound test request (try adding an email, phone, or sk- key)</label>
+        <input id="consent-query-input" type="text" value="Find open AI accessibility contests. Contact alex.rivera@example.org or +1-555-014-8821 using sk-demo-private-998877.">
+        <div class="button-row">
+          <button type="submit" class="btn btn-primary" data-scan-target data-scan-label="Preview sanitized peer request">Preview &amp; Guard Request</button>
+          <button id="btn-consent-allow" type="button" class="btn btn-secondary" disabled data-scan-target data-scan-label="Confirm allow sanitized transfer">Confirm Allow</button>
+          <button id="btn-consent-decline" type="button" class="btn btn-ghost" disabled data-scan-target data-scan-label="Decline transfer">Deny</button>
+        </div>
+      </form>
+      <div id="consent-lab-result" class="result-panel" aria-live="polite">
+        Browser-local sly_data vault holds demo contact &amp; accessibility notes. Preview an outbound peer query to see deny-by-default stripping.
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="macros-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="macros-heading">4. Hands-Free Voice Macros &amp; Workspace Reset</h2>
+          <p class="card-desc">Bind short spoken phrases to layout switches, peer audits, or spoken summaries.</p>
+        </div>
+        <button id="btn-reset-workspace" type="button" class="btn btn-danger" data-scan-target data-scan-label="Reset workspace data">Reset Workspace</button>
+      </div>
+      <form id="macro-form" class="macro-grid">
+        <div>
+          <label for="macro-phrase-input">Spoken phrase</label>
+          <input id="macro-phrase-input" type="text" maxlength="80" placeholder="e.g. comfort mode">
+        </div>
+        <div>
+          <label for="macro-type-select">Action</label>
+          <select id="macro-type-select">
+            <option value="profile">Switch Profile</option>
+            <option value="audit">Audit Peer URL</option>
+            <option value="speak_summary">Speak Summary</option>
+          </select>
+        </div>
+        <div>
+          <label for="macro-target-input">Target</label>
+          <input id="macro-target-input" type="text" maxlength="200" value="motor-friendly" placeholder="motor-friendly or https://...">
+        </div>
+        <button type="submit" class="btn btn-primary" data-scan-target data-scan-label="Save voice macro">Save Macro</button>
+      </form>
+      <ul id="macro-list" class="macro-list">
+        <li>No custom voice macros saved yet.</li>
+      </ul>
+    </section>
+
+    <section id="assistant" class="assistant card card-wide" aria-labelledby="assistant-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="assistant-heading">5. Open Agentic Web Assistant (Neuro SAN + BYOK)</h2>
+          <p>Runs locally in your browser using Cognizant's official runtime, with optional calls to Deadline Desk and Bounty Desk after your consent.</p>
+        </div>
+        <button id="btn-speak-last-reply" type="button" class="btn btn-secondary" data-scan-target data-scan-label="Speak last assistant reply">Speak Last Reply</button>
+      </div>
+      <p class="assistant-note">Your AI provider processes messages and public workspace state. An approved partner receives the displayed request. Workspace resets require confirmation.</p>
+      <p id="assistant-status" role="status">Connecting the assistant... Voice tools above work with or without an API key.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <p>VoiceLoom publishes <a href="./agent-manifest.json">agent-manifest.json</a>, <a href="./voiceloom.network.json">voiceloom.network.json</a>, and <a href="./bridge/agent-manifest.json">bridge/agent-manifest.json</a> under Open Agentic Web MVP Profile 0.3.</p>
+  </footer>
+</body>
+</html>
